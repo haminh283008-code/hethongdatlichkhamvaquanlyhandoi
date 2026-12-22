@@ -40,5 +40,6 @@ app.UseSwaggerUI();
 app.MapGet("/", () => Results.Redirect("/swagger"));
 app.MapDoctorEndpoints();
 app.MapAppointmentEndpoints();
+app.MapQueueEndpoints();
 
 app.Run();

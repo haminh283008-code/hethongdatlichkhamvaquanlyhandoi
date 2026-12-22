@@ -10,5 +10,6 @@ builder.Services.AddDbContext<AppDbContext>(o =>
 builder.Services.AddRabbitMq(builder.Configuration);
 
 builder.Services.AddHostedService<TicketRequestConsumer>();
+builder.Services.AddHostedService<AdvanceQueueConsumer>();
 
 await builder.Build().RunAsync();

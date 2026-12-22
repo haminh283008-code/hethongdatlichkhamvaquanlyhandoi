@@ -12,3 +12,5 @@ public record AppointmentDto(
     DateOnly Date, TimeOnly StartTime, TimeOnly EndTime,
     int? TicketNumber, string Status,
     int CurrentServing, int? PeopleAhead);
+
+public record QueueDto(int DoctorId, string DoctorName, DateOnly Date, int CurrentServing, int LastIssued, int Waiting);
