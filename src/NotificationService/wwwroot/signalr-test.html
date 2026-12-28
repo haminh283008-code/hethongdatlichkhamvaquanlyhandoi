@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>SignalR test</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+  <style>body{font-family:system-ui;margin:2rem;max-width:720px}pre{background:#f3f4f6;color:#111;padding:1rem;border-radius:8px;min-height:200px;white-space:pre-wrap}</style>
+</head>
+<body>
+  <h2>Kiểm tra SignalR</h2>
+  <label>Mã bác sĩ: <input id="doctor" type="number" value="1" min="1"></label>
+  <button id="join">Theo dõi</button>
+  <p id="state">Đang kết nối...</p>
+  <pre id="log"></pre>
+  <script>
+    const log = m => document.getElementById('log').textContent = new Date().toLocaleTimeString() + '  ' + m + '\n' + document.getElementById('log').textContent;
+    const conn = new signalR.HubConnectionBuilder().withUrl('/hubs/queue').withAutomaticReconnect().build();
+    ['TicketIssued', 'QueueUpdated', 'AppointmentCancelled'].forEach(t => conn.on(t, e => log(t + ' ' + JSON.stringify(e))));
+    conn.start().then(() => document.getElementById('state').textContent = 'Đã kết nối');
+    document.getElementById('join').onclick = async () => {
+      await conn.invoke('JoinDoctor', +document.getElementById('doctor').value);
+      log('Đã vào nhóm bác sĩ ' + document.getElementById('doctor').value);
+    };
+  </script>
+</body>
+</html>
